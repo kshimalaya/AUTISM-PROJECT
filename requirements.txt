@@ -1,0 +1,23 @@
+# Core ML + Dependencies
+tensorflow
+scikit-learn==1.3.0
+pandas
+numpy
+matplotlib
+
+# Flask Web App
+Flask==1.1.4
+jinja2==3.1.4
+werkzeug==3.0.4
+flask-debugtoolbar
+
+# File Upload and Parsing
+python-dotenv==1.0.0  # For environment variable management
+flask-wtf==1.1.1      # For handling forms in Flask
+
+# Optional (depending on your app usage)
+gunicorn==22.0.0  # Production WSGI server for Flask apps
+
+
+
+

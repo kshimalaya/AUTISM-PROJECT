@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Performance Analysis - Autism Spectrum Disorders">
+  <meta name="author" content="TemplateMo">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Performance Analysis - Autism Spectrum Disorders</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="../static/assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../static/assets/css/owl.css">
+
+  <style>
+    /* General Styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    /* Header Text */
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #333333;
+      font-weight: 600;
+    }
+
+    .header-text span {
+      font-size: 1.3rem;
+      color: #555555;
+    }
+
+    /* Section Heading */
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #333333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-heading span {
+      font-size: 1.2rem;
+      color: #777777;
+      text-align: center;
+      display: block;
+    }
+
+    /* Table Styling */
+    .performance-table {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .performance-table h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 15px;
+    }
+
+    .performance-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .performance-table th,
+    .performance-table td {
+      text-align: center;
+      padding: 10px;
+      font-size: 1rem;
+      color: #555555;
+    }
+
+    .performance-table th {
+      background-color: #007bff;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .performance-table td {
+      background-color: #f8f9fa;
+    }
+
+    /* Confusion Matrix */
+    .confusion-matrix img {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: #333333;
+      color: #ffffff;
+      padding: 30px 0;
+    }
+
+    footer p {
+      font-size: 1rem;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="{{url_for('index')}}">
+          <h2>Autism Spectrum Disorders</h2>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('index')}}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('login')}}">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('upload')}}">Upload</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link" href="{{url_for('performance')}}">Performance Analysis</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('chart')}}">Chart</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h1>Performance Analysis</h1>
+          <span>Autism Spectrum Disorders</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-5">
+    <div class="section-heading">
+      <h2>Random Forest Classifier</h2>
+      <span>Precision, Recall, and F1 Score</span>
+    </div>
+    <div class="performance-table">
+      <h3>Performance Metrics</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No</td>
+            <td>0.99</td>
+            <td>0.99</td>
+            <td>0.99</td>
+          </tr>
+          <tr>
+            <td>Yes</td>
+            <td>0.99</td>
+            <td>0.99</td>
+            <td>0.99</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="confusion-matrix text-center">
+      <h3>Confusion Matrix</h3>
+      <img src="../static/dow.png" alt="Confusion Matrix">
+    </div>
+  </div>
+
+  <div class="container mt-5">
+    <div class="section-heading">
+      <h2>Decision Tree Classifier</h2>
+      <span>Precision, Recall, and F1 Score</span>
+    </div>
+    <div class="performance-table">
+      <h3>Performance Metrics</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No</td>
+            <td>0.98</td>
+            <td>0.94</td>
+            <td>0.96</td>
+          </tr>
+          <tr>
+            <td>Yes</td>
+            <td>0.94</td>
+            <td>0.98</td>
+            <td>0.96</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="confusion-matrix text-center">
+      <h3>Confusion Matrix</h3>
+      <img src="../static/ss.png" alt="Confusion Matrix">
+    </div>
+  </div>
+
+  <footer class="mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 Autism Spectrum Disorders. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap core JavaScript -->
+  <script src="../static/vendor/jquery/jquery.min.js"></script>
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
